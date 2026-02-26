@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GUÍA COMPLETA DE AMAZON WEB SERVICES (AWS) | 2026 Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --ppt-bg-dark: #0b1120;
+            --ppt-bg-card: rgba(30, 41, 59, 0.7);
+            --ppt-navy: #1e293b;
+            --ppt-navy-light: #334155;
+            --aws-orange: #FF9900;
+            --aws-orange-bright: #f97316;
+            --aws-orange-glow: rgba(255, 153, 0, 0.3);
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-glass: rgba(255, 255, 255, 0.1);
+            --shadow-glow: 0 0 30px rgba(255, 153, 0, 0.15);
+            --shadow-card: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, var(--ppt-bg-dark) 0%, #0f172a 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            font-weight: 400;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        header {
+            background: rgba(11, 17, 32, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid var(--aws-orange);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+        }
+        .logo-icon {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--aws-orange) 0%, #ffb84d 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--ppt-bg-dark);
+            box-shadow: 0 0 20px rgba(255, 153, 0, 0.4);
+            font-weight: 900;
+        }
+        .logo-text h1 {
+            font-size: 1.4rem;
+            color: var(--text-primary);
+            margin: 0;
+            letter-spacing: 1px;
+            font-weight: 800;
+        }
+        .logo-text span {
+            font-size: 0.75rem;
+            color: var(--aws-orange);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 600;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+        }
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: 1px solid transparent;
+        }
+        nav a:hover {
+            color: var(--aws-orange);
+            background: rgba(255, 153, 0, 0.1);
+            border-color: rgba(255, 153, 0, 0.3);
+        }
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, var(--ppt-navy) 100%);
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-glass);
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255,153,0,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        .edition-badge {
+            display: inline-block;
+            background: rgba(255, 153, 0, 0.2);
+            color: var(--aws-orange);
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 153, 0, 0.3);
+        }
+        .hero h2 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--text-primary) 0%, var(--aws-orange) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 1.1;
+        }
+        .hero-subtitle {
+            font-size: 1.6rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            font-weight: 400;
+            max-width: 700px;
+            line-height: 1.5;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .stat-box {
+            background: var(--ppt-bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glass);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            min-width: 160px;
+            box-shadow: var(--shadow-card);
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--aws-orange), transparent);
+        }
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--aws-orange);
+            display: block;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 20px rgba(255, 153, 0, 0.3);
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 3rem;
+        }
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 2rem;
+        }
+        .post-card {
+            background: var(--ppt-bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glass);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-card);
+            cursor: pointer;
+            position: relative;
+        }
+        .post-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--aws-orange), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .post-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4), var(--shadow-glow);
+            border-color: rgba(255, 153, 0, 0.3);
+        }
+        .post-card:hover::before {
+            opacity: 1;
+        }
+        .post-image {
+            height: 220px;
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(51, 65, 85, 0.8) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--aws-orange);
+            position: relative;
+            overflow: hidden;
+        }
+        .post-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(to top, rgba(30, 41, 59, 1), transparent);
+        }
+        .post-content {
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        .post-number {
+            position: absolute;
+            top: -30px;
+            right: 20px;
+            font-size: 5rem;
+            font-weight: 900;
+            color: rgba(255, 153, 0, 0.1);
+            line-height: 1;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .post-category {
+            color: var(--aws-orange);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .post-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            line-height: 1.3;
+            font-weight: 700;
+        }
+        .post-excerpt {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+        .post-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-glass);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        .read-more {
+            color: var(--aws-orange);
+            text-decoration: none;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s;
+        }
+        .post-card:hover .read-more {
+            gap: 1rem;
+        }
+        .article-view {
+            display: none;
+            background: var(--ppt-bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glass);
+            padding: 4rem;
+            border-radius: 32px;
+            box-shadow: var(--shadow-card);
+            position: relative;
+            overflow: hidden;
+        }
+        .article-view::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--aws-orange), #ffb84d, transparent);
+        }
+        .article-view.active {
+            display: block;
+            animation: slideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .article-header {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border-glass);
+            position: relative;
+        }
+        .article-header::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100px;
+            height: 3px;
+            background: var(--aws-orange);
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .back-btn:hover {
+            background: rgba(255, 153, 0, 0.1);
+            color: var(--aws-orange);
+            border-color: rgba(255, 153, 0, 0.3);
+            transform: translateX(-5px);
+        }
+        .article-view h2 {
+            font-size: 3rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            font-weight: 800;
+        }
+        .article-meta {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            font-weight: 500;
+        }
+        .article-meta i {
+            color: var(--aws-orange);
+        }
+        .content-body {
+            margin-top: 3rem;
+        }
+        .content-body h3 {
+            font-size: 1.8rem;
+            color: var(--aws-orange);
+            margin: 3rem 0 1.5rem;
+            font-weight: 700;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        .content-body h3::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 6px;
+            height: 30px;
+            background: var(--aws-orange);
+            border-radius: 3px;
+        }
+        .content-body h4 {
+            color: var(--text-primary);
+            font-size: 1.3rem;
+            margin: 2rem 0 1rem;
+            font-weight: 700;
+        }
+        .content-body p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        .content-body ul {
+            margin: 1.5rem 0;
+            padding-left: 2rem;
+            color: var(--text-secondary);
+        }
+        .content-body li {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+            font-weight: 500;
+        }
+        .content-body strong {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(255, 153, 0, 0.1) 0%, rgba(255, 153, 0, 0.05) 100%);
+            border: 1px solid rgba(255, 153, 0, 0.2);
+            border-left: 4px solid var(--aws-orange);
+            padding: 2rem;
+            margin: 2.5rem 0;
+            border-radius: 0 16px 16px 0;
+            position: relative;
+        }
+        .highlight-box h4 {
+            color: var(--aws-orange);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 700;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 2.5rem 0;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-glass);
+            font-family: 'Montserrat', sans-serif;
+        }
+        .data-table th {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(51, 65, 85, 0.9) 100%);
+            color: var(--aws-orange);
+            padding: 1.5rem;
+            text-align: left;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            border-bottom: 1px solid var(--border-glass);
+        }
+        .data-table td {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-glass);
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+        .data-table tr:hover td {
+            background: rgba(255, 153, 0, 0.05);
+            color: var(--text-primary);
+        }
+        .steps-list {
+            counter-reset: step;
+            list-style: none;
+            margin: 2rem 0;
+        }
+        .steps-list li {
+            counter-increment: step;
+            position: relative;
+            padding-left: 4rem;
+            margin-bottom: 2rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-weight: 500;
+        }
+        .steps-list li::before {
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2.5rem;
+            height: 2.5rem;
+            background: linear-gradient(135deg, var(--aws-orange) 0%, #ffb84d 100%);
+            color: var(--ppt-bg-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.1rem;
+            box-shadow: 0 0 20px rgba(255, 153, 0, 0.3);
+            font-family: 'Montserrat', sans-serif;
+        }
+        .sidebar {
+            position: sticky;
+            top: 120px;
+            height: fit-content;
+        }
+        .widget {
+            background: var(--ppt-bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glass);
+            border-radius: 24px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-card);
+        }
+        .widget h4 {
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--aws-orange);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+        .search-box {
+            position: relative;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--aws-orange);
+            box-shadow: 0 0 0 3px rgba(255, 153, 0, 0.1);
+        }
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+        .category-list {
+            list-style: none;
+        }
+        .category-list li {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-glass);
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--text-secondary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+        .category-list li:hover {
+            color: var(--aws-orange);
+            padding-left: 0.5rem;
+        }
+        .category-list li.active {
+            color: var(--aws-orange);
+            font-weight: 700;
+        }
+        .category-list li::after {
+            content: '→';
+            opacity: 0;
+            transition: all 0.3s;
+        }
+        .category-list li:hover::after,
+        .category-list li.active::after {
+            opacity: 1;
+            margin-left: 0.5rem;
+        }
+        footer {
+            background: linear-gradient(135deg, #0b1120 0%, #1e293b 100%);
+            border-top: 1px solid var(--border-glass);
+            padding: 4rem 2rem 2rem;
+            margin-top: 6rem;
+            position: relative;
+        }
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--aws-orange), transparent);
+        }
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        .footer-section h4 {
+            color: var(--aws-orange);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+        .footer-section p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-weight: 500;
+        }
+        .footer-section ul {
+            list-style: none;
+        }
+        .footer-section a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            line-height: 2.2;
+            transition: all 0.3s;
+            display: inline-block;
+            font-weight: 600;
+        }
+        .footer-section a:hover {
+            color: var(--aws-orange);
+            transform: translateX(5px);
+        }
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+            padding-top: 3rem;
+            border-top: 1px solid var(--border-glass);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            .hero h2 {
+                font-size: 3rem;
+            }
+            .hero-stats {
+                flex-wrap: wrap;
+            }
+            .sidebar {
+                position: static;
+            }
+        }
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            .posts-grid {
+                grid-template-columns: 1fr;
+            }
+            .article-view {
+                padding: 2rem;
+            }
+            .article-view h2 {
+                font-size: 2rem;
+            }
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(11, 17, 32, 0.98);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 0.5rem;
+                border-top: 1px solid var(--border-glass);
+            }
+            nav ul.active {
+                display: flex;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <a href="#" class="logo" onclick="showHome()">
+                <div class="logo-icon">
+                    <i class="fas fa-cloud"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>GUÍA COMPLETA DE AWS</h1>
+                    <span>De Fundamentos a Maestría</span>
+                </div>
+            </a>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#" onclick="filterByCategory('todos')">Inicio</a></li>
+                    <li><a href="#" onclick="filterByCategory('Formación')">Formación</a></li>
+                    <li><a href="#" onclick="filterByCategory('IA')">IA</a></li>
+                    <li><a href="#" onclick="filterByCategory('Servicios')">Servicios</a></li>
+                    <li><a href="#" onclick="filterByCategory('Precios')">Precios</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-container">
+            <div class="edition-badge">2026 Edition | Guía Educativa Completa</div>
+            <h2>GUÍA COMPLETA DE AMAZON WEB SERVICES</h2>
+            <p class="hero-subtitle">De Fundamentos a Maestría. Contenido oficial extraído de documentación AWS: Skill Builder, Transform, casos empresariales y certificaciones.</p>
+            
+            <div class="hero-stats">
+                <div class="stat-box">
+                    <span class="stat-number">200+</span>
+                    <span class="stat-label">Servicios Integrales</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">38</span>
+                    <span class="stat-label">Regiones Globales</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">120</span>
+                    <span class="stat-label">Zonas de Disponibilidad</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">15</span>
+                    <span class="stat-label">Años Líder Gartner</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-container">
+        
+        <div id="gridView" class="posts-grid"></div>
+
+        <article id="article-skill-builder" class="article-view">
+            <a href="#" class="back-btn" onclick="showHome()">
+                <i class="fas fa-arrow-left"></i> Volver al Índice
+            </a>
+            
+            <div class="article-header">
+                <h2>AWS Skill Builder: Más de 600 Cursos Gratuitos</h2>
+                <div class="article-meta">
+                    <span><i class="fas fa-graduation-cap"></i> Formación Digital</span>
+                    <span><i class="fas fa-clock"></i> 5 min lectura</span>
+                    <span><i class="fas fa-file-alt"></i> Fuente: Domina la Nube & Guía Maestra</span>
+                </div>
+            </div>
+
+            <div class="content-body">
+                <p>Para acceder a los más de <strong>600 cursos gratuitos de AWS Skill Builder</strong>, debes ingresar al portal de formación digital de AWS, donde estos contenidos están seleccionados por expertos para permitirte aprender a tu propio ritmo.</p>
+
+                <div class="highlight-box">
+                    <h4><i class="fas fa-star"></i> Características Principales Documentadas</h4>
+                    <ul>
+                        <li><strong>600+ cursos digitales:</strong> Catálogo completo disponible 24/7</li>
+                        <li><strong>Rutas de aprendizaje organizadas por roles:</strong> Arquitecto, Desarrollador, Data Engineer</li>
+                        <li><strong>Elimina las conjeturas:</strong> Contenido seleccionado cuidadosamente por expertos AWS</li>
+                        <li><strong>200+ simulaciones IA:</strong> Experiencias inmersivas que combinan laboratorios con simulaciones impulsadas por IA generativa</li>
+                    </ul>
+                </div>
+
+                <h3>Planes de Aprendizaje por Rol Específicos</h3>
+                <p>Skill Builder organiza el contenido siguiendo rutas específicas según tu perfil profesional:</p>
+                <ul>
+                    <li><strong>Cloud Practitioner:</strong> Fundamentos para todos los roles</li>
+                    <li><strong>Solutions Architect:</strong> Diseño de arquitecturas avanzadas</li>
+                    <li><strong>Developer:</strong> Desarrollo cloud-native</li>
+                    <li><strong>Data Engineer:</strong> Big Data y análisis</li>
+                    <li><strong>Machine Learning:</strong> Especialización en IA/ML con SageMaker</li>
+                    <li><strong>Security:</strong> Profundización en seguridad cloud y cumplimiento</li>
+                </ul>
+
+                <h3>Ramp-Up Guides (Guías de Refuerzo)</h3>
+                <p>Documentos descargables que ofrecen rutas de aprendizaje seleccionadas cuidadosamente para eliminar las conjeturas al estudiar AWS. Incluyen:</p>
+                <ul>
+                    <li>Cursos digitales gratuitos específicos para cada certificación</li>
+                    <li>Videos tutoriales curados</li>
+                    <li>Whitepapers técnicos oficiales</li>
+                    <li>Recursos de preparación para exámenes</li>
+                </ul>
+
+                <h3>Suscripción y Acceso a Laboratorios</h3>
+                <p>Para desbloquear experiencias de laboratorio y el <strong>"Aula Digital"</strong> (que combina formación digital con profundidad presencial), es necesario suscribirse al servicio. Los laboratorios incluyen:</p>
+                <ul>
+                    <li>Ambientes sandbox temporales sin costo de recursos AWS durante la práctica</li>
+                    <li>Acceso a la "Aula Digital" con instructores expertos</li>
+                    <li>Simulaciones prácticas de escenarios reales</li>
+                </ul>
+            </div>
+        </article>
+
+        <article id="article-transform" class="article-view">
+            <a href="#" class="back-btn" onclick="showHome()">
+                <i class="fas fa-arrow-left"></i> Volver al Índice
+            </a>
+            
+            <div class="article-header">
+                <h2>AWS Transform: Modernización con IA Agencial</h2>
+                <div class="article-meta">
+                    <span><i class="fas fa-robot"></i> Inteligencia Artificial</span>
+                    <span><i class="fas fa-clock"></i> 7 min lectura</span>
+                    <span><i class="fas fa-file-alt"></i> Fuente: Arquitectura del Ecosistema</span>
+                </div>
+            </div>
+
+            <div class="content-body">
+                <p>AWS Transform es un servicio de <strong>IA agencial</strong> diseñado para eliminar la complejidad de la modernización de cargas de trabajo antiguas. Utiliza agentes de IA especializados para automatizar tareas que tradicionalmente requerían meses de trabajo manual.</p>
+
+                <div class="highlight-box">
+                    <h4><i class="fas fa-bolt"></i> Reducción Drástica de Tiempo Verificada</h4>
+                    <p>Gracias al uso de <strong>razonamiento automatizado y modelos de lenguaje de gran tamaño (LLM)</strong>, procesos que tradicionalmente tomaban <strong>meses ahora se reducen a solo minutos</strong>.</p>
+                </div>
+
+                <h3>Capacidades Principales del Servicio</h3>
+                
+                <h4>1. Automatización de Tareas Complejas</h4>
+                <p>Implementa agentes de IA especializados que automatizan:</p>
+                <ul>
+                    <li>Evaluación de aplicaciones legacy</li>
+                    <li>Análisis de código COBOL y .NET</li>
+                    <li>Planificación de la transformación</li>
+                    <li>Refactorización automática con validación continua</li>
+                </ul>
+
+                <h4>2. Descomposición de Monolitos</h4>
+                <p>Es capaz de tomar aplicaciones COBOL de z/OS monolíticas y separarlas en componentes individuales:</p>
+                <ul>
+                    <li>Identifica componentes individuales automáticamente</li>
+                    <li>Mapea dependencias entre sistemas</li>
+                    <li>Propone arquitectura moderna de microservicios</li>
+                    <li>Genera código refactorizado optimizado</li>
+                </ul>
+
+                <h4>3. Migración .NET Inteligente</h4>
+                <p>Migra aplicaciones .NET basadas en Windows a Linux:</p>
+                <ul>
+                    <li>Análisis de compatibilidad automatizado</li>
+                    <li>Refactorización automática de código</li>
+                    <li>Optimización específica para Linux</li>
+                    <li>Reducción significativa de costos de licenciamiento</li>
+                </ul>
+
+                <h3>Proceso de 4 Etapas de los Agentes de IA</h3>
+                <p>Los agentes de IA en Amazon Bedrock (a través de AgentCore) funcionan de manera independiente siguiendo estas fases:</p>
+                
+                <ol class="steps-list">
+                    <li><strong>Percibir:</strong> Recopila datos en tiempo real de diversas fuentes, como aplicaciones externas o documentos escaneados.</li>
+                    <li><strong>Razonar:</strong> Utiliza LLM para interpretar el contexto, planificar qué pasos seguir y adaptarse si recibe nueva información.</li>
+                    <li><strong>Actuar:</strong> Ejecuta las tareas planificadas, como interactuar con software de terceros, mover archivos o generar informes automáticos.</li>
+                    <li><strong>Aprender:</strong> Mejora continuamente analizando si sus acciones anteriores fueron exitosas, utilizando técnicas de aprendizaje por refuerzo.</li>
+                </ol>
+
+                <h3>Caso de Éxito Verificado: Toyota</h3>
+                <div class="highlight-box">
+                    <p style="font-style: italic; margin-bottom: 1rem;">"AWS Transform ha sido una solución revolucionaria. Generamos documentación detallada de cientos de módulos COBOL en menos de un día. Hemos logrado acelerar la modernización hasta 4 veces."</p>
+                    <p style="margin: 0; color: var(--aws-orange); font-weight: 700;">— Brian Kursar, CTO Toyota Motor North America</p>
+                </div>
+            </div>
+        </article>
+
+        <article id="article-seguridad" class="article-view">
+            <a href="#" class="back-btn" onclick="showHome()">
+                <i class="fas fa-arrow-left"></i> Volver al Índice
+            </a>
+            
+            <div class="article-header">
+                <h2>Seguridad de Grado Militar en AWS</h2>
+                <div class="article-meta">
+                    <span><i class="fas fa-shield-alt"></i> Seguridad</span>
+                    <span><i class="fas fa-clock"></i> 6 min lectura</span>
+                    <span><i class="fas fa-file-alt"></i> Fuente: Domina la Nube</span>
+                </div>
+            </div>
+
+            <div class="content-body">
+                <p>La infraestructura de AWS se considera la más segura disponible actualmente porque fue diseñada originalmente para satisfacer los <strong>estrictos requisitos de seguridad de fuerzas armadas, bancos internacionales y organizaciones con altas necesidades de confidencialidad</strong>.</p>
+
+                <h3>Pilares de Seguridad AWS Documentados</h3>
+                
+                <h4>1. Diseño de Alta Sensibilidad</h4>
+                <ul>
+                    <li>Creada originalmente para fuerzas armadas y bancos internacionales</li>
+                    <li>Cumple con los requisitos más estrictos de confidencialidad</li>
+                    <li>Arquitectura resilientemente diseñada desde el día cero</li>
+                </ul>
+
+                <h4>2. Cultura y Operaciones de Seguridad</h4>
+                <ul>
+                    <li>La seguridad es la <strong>prioridad máxima</strong> en todos los aspectos</li>
+                    <li>Presente en la cultura organizacional de AWS</li>
+                    <li>Aplicada en prácticas de datos diarias</li>
+                    <li>Operaciones de centros de datos físicamente seguros</li>
+                </ul>
+
+                <h4>3. Modelo de Responsabilidad Compartida</h4>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Responsabilidad AWS (Seguridad "DE" la nube)</th>
+                            <th>Responsabilidad Cliente (Seguridad "EN" la nube)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Hardware (servidores, storage)</td>
+                            <td>Protección de datos (encriptación)</td>
+                        </tr>
+                        <tr>
+                            <td>Software (virtualización, SO host)</td>
+                            <td>Gestión de identidades (IAM)</td>
+                        </tr>
+                        <tr>
+                            <td>Redes (infraestructura backbone)</td>
+                            <td>Configuración de aplicaciones</td>
+                        </tr>
+                        <tr>
+                            <td>Instalaciones físicas (centros de datos)</td>
+                            <td>Sistema operativo invitado</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Cifras de Cumplimiento Documentadas</h3>
+                <div class="highlight-box">
+                    <ul>
+                        <li><strong>300+ servicios y funciones</strong> de seguridad, cumplimiento y gobierno</li>
+                        <li><strong>143 estándares de seguridad</strong> y certificaciones globales respaldadas</li>
+                        <li>Cumplimiento reconocido por Gartner durante <strong>15 años consecutivos</strong> como líder del mercado</li>
+                    </ul>
+                </div>
+
+                <h3>Errores Comunes a Evitar</h3>
+                <ul>
+                    <li>No encriptar datos sensibles en reposo y tránsito</li>
+                    <li>Usar credenciales root para tareas diarias (siempre usar IAM)</li>
+                    <li>Configurar grupos de seguridad demasiado permisivos (0.0.0.0/0)</li>
+                    <li>No habilitar MFA (autenticación multifactor) en cuentas críticas</li>
+                </ul>
+            </div>
+        </article>
+
+        <article id="article-precios" class="article-view">
+            <a href="#" class="back-btn" onclick="showHome()">
+                <i class="fas fa-arrow-left"></i> Volver al Índice
+            </a>
+            
+            <div class="article-header">
+                <h2>Modelo de Precios y Nivel Gratuito Detallado</h2>
+                <div class="article-meta">
+                    <span><i class="fas fa-dollar-sign"></i> Costos</span>
+                    <span><i class="fas fa-clock"></i> 8 min lectura</span>
+                    <span><i class="fas fa-file-alt"></i> Fuente: Guía Esencial & Guía Maestra</span>
+                </div>
+            </div>
+
+            <div class="content-body">
+                <p>AWS utiliza un esquema de <strong>pago por uso</strong>, similar a los servicios públicos de agua o electricidad. <strong>No hay costos upfront ni contratos a largo plazo</strong>: pagas solo por los recursos que consumes, cuando los consumes.</p>
+
+                <h3>Tipos de Precios y Descuentos</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Modelo</th>
+                            <th>Descripción</th>
+                            <th>Ahorro Potencial</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Bajo Demanda</strong></td>
+                            <td>Pagas por segundo o por hora sin compromisos. Ideal para cargas variables.</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Savings Plans / Instancias Reservadas</strong></td>
+                            <td>Descuentos significativos a cambio de compromiso por 1 o 3 años.</td>
+                            <td>Hasta 72%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Spot</strong></td>
+                            <td>Usa capacidad sobrante de AWS. Ideal para tareas que pueden interrumpirse.</td>
+                            <td>Hasta 90%</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Nivel Gratuito (Free Tier) - Tres Categorías</h3>
+                
+                <h4>Categoría 1: Siempre Gratuito (No expira)</h4>
+                <p>Disponible para todos los clientes, incluso después de los 12 meses iniciales:</p>
+                <ul>
+                    <li><strong>AWS Lambda:</strong> 1 millón de solicitudes/mes</li>
+                    <li><strong>IAM:</strong> Gestión de identidades sin costo</li>
+                    <li><strong>IAM Identity Center:</strong> SSO gratuito</li>
+                </ul>
+
+                <h4>Categoría 2: 12 Meses Gratis</h4>
+                <p>Disponible solo para nuevos clientes durante un año tras el registro:</p>
+                <ul>
+                    <li><strong>Amazon EC2:</strong> 750 horas/mes (instancias t2.micro o t3.micro)</li>
+                    <li><strong>Amazon S3:</strong> 5 GB de almacenamiento estándar</li>
+                    <li><strong>Amazon RDS:</strong> 750 horas/mes (db.t2.micro)</li>
+                </ul>
+
+                <h4>Categoría 3: Pruebas Corto Plazo</h4>
+                <p>Pruebas gratuitas por tiempo limitado (generalmente 2-3 meses):</p>
+                <ul>
+                    <li><strong>Amazon SageMaker:</strong> 250 horas/mes durante 2 meses</li>
+                    <li><strong>Amazon Bedrock:</strong> Tokens gratuitos limitados</li>
+                    <li><strong>Servicios de IA:</strong> Límites mensuales específicos</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <h4><i class="fas fa-calculator"></i> Estimación Real para Proyecto Pequeño</h4>
+                    <p>Para un proyecto inicial (blog o aplicación pequeña), el costo suele ser <strong style="color: var(--aws-orange);">$0 USD durante el primer año</strong> si te mantienes dentro de los límites:</p>
+                    <ul style="margin-top: 1rem;">
+                        <li>Servidor (EC2 t2.micro): $0</li>
+                        <li>Almacenamiento (S3 5GB): $0</li>
+                        <li>Base de Datos (RDS 750 hrs): $0</li>
+                        <li>Transferencia de datos (15 GB/mes saliente): $0</li>
+                    </ul>
+                </div>
+
+                <h3>Advertencias de Costos (Errores Comunes)</h3>
+                <ul>
+                    <li>Dejar instancias encendidas sin uso (siempre apagar cuando no se usen)</li>
+                    <li>No configurar alertas de facturación en AWS Budgets</li>
+                    <li>Exceder límites de transferencia de datos (especialmente saliente)</li>
+                    <li>Olvidar eliminar recursos no utilizados (volúmenes EBS, snapshots, IPs elásticas)</li>
+                </ul>
+            </div>
+        </article>
+
+        <article id="article-casos" class="article-view">
+            <a href="#" class="back-btn" onclick="showHome()">
+                <i class="fas fa-arrow-left"></i> Volver al Índice
+            </a>
+            
+            <div class="article-header">
+                <h2>Casos de Éxito Empresariales Verificados</h2>
+                <div class="article-meta">
+                    <span><i class="fas fa-briefcase"></i> Casos Reales</span>
+                    <span><i class="fas fa-clock"></i> 6 min lectura</span>
+                    <span><i class="fas fa-file-alt"></i> Fuente: GUÍA COMPLETA AWS.pptx</span>
+                </div>
+            </div>
+
+            <div class="content-body">
+                <p>Análisis detallado de implementaciones reales de empresas líderes que utilizan AWS para innovar más rápido, reducir costos y escalar globalmente.</p>
+
+                <h3>Samsung: Hosting Web con AWS Fargate</h3>
+                <div class="highlight-box">
+                    <h4>Resultados Cuantificables</h4>
+                    <ul>
+                        <li><strong>45% de ahorro</strong> en costos operativos</li>
+                        <li>Escalabilidad automática según demanda real (sin intervención manual)</li>
+                        <li>Reducción significativa de overhead operacional</li>
+                        <li>Mayor velocidad de despliegue de aplicaciones</li>
+                    </ul>
+                </div>
+                <p><strong>Solución implementada:</strong> Samsung utiliza servicios de contenedores sin servidor (<strong>AWS Fargate</strong>) para sus portales de desarrolladores, logrando una infraestructura altamente escalable y eficiente sin necesidad de gestionar servidores físicos ni virtuales.</p>
+
+                <h3>BMW Group: Big Data y Análisis de Flota</h3>
+                <div class="highlight-box">
+                    <h4>Escala de Operación</h4>
+                    <ul>
+                        <li><strong>24.5 millones de vehículos</strong> conectados gestionados en tiempo real</li>
+                        <li>Procesamiento de datos de telemetría continuo</li>
+                        <li>Análisis predictivo de mantenimiento preventivo</li>
+                        <li>Mejora continua de la experiencia del conductor</li>
+                    </ul>
+                </div>
+                <p><strong>Caso de uso:</strong> BMW Group utiliza AWS para gestionar y analizar datos de toda su flota global, permitiendo anticipar necesidades de mantenimiento, optimizar rutas y mejorar el rendimiento vehicular mediante algoritmos de machine learning.</p>
+
+                <h3>Fox Sports: Medios y Entretenimiento con IA</h3>
+                <p><strong>Innovación implementada:</strong> Fox Sports utiliza servicios de IA de AWS para reajustar automáticamente videos de transmisiones en vivo a formatos verticales optimizados para redes sociales (TikTok, Instagram Reels, YouTube Shorts).</p>
+                <ul>
+                    <li>Automatización completa de edición de video (sin intervención manual)</li>
+                    <li>Optimización simultánea para múltiples plataformas</li>
+                    <li>Reducción drástica del tiempo de producción (de horas a minutos)</li>
+                    <li>Adaptación automática de contenido horizontal a vertical mediante computer vision</li>
+                </ul>
+
+                <h3>Aplicaciones por Industria</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Industria</th>
+                            <th>Beneficio Clave AWS</th>
+                            <th>Servicios Utilizados</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Startups</strong></td>
+                            <td>Agilidad y control de capital vital (pago por uso)</td>
+                            <td>Free Tier, AWS Transform, Elastic Beanstalk</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Finanzas</strong></td>
+                            <td>Seguridad de grado militar + 143 certificaciones</td>
+                            <td>IAM, KMS, CloudHSM, GuardDuty</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Medios</strong></td>
+                            <td>Transcodificación y streaming global a escala</td>
+                            <td>MediaConvert, CloudFront, S3 Glacier</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Healthcare</strong></td>
+                            <td>HIPAA compliant + diagnóstico asistido</td>
+                            <td>HealthLake, Comprehend Medical, SageMaker</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Retail</strong></td>
+                            <td>Manejo de picos de demanda (Black Friday)</td>
+                            <td>Auto Scaling, Personalize, Forecast</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </article>
+
+        <article id="article-servicios-core" class="article-view">
+            <a href="#" class="back-btn" onclick="showHome()">
+                <i class="fas fa-arrow-left"></i> Volver al Índice
+            </a>
+            
+            <div class="article-header">
+                <h2>Servicios Principales del Ecosistema AWS</h2>
+                <div class="article-meta">
+                    <span><i class="fas fa-cogs"></i> Servicios Core</span>
+                    <span><i class="fas fa-clock"></i> 10 min lectura</span>
+                    <span><i class="fas fa-file-alt"></i> Fuente: Guía Esencial</span>
+                </div>
+            </div>
+
+            <div class="content-body">
+                
+                <h3>Amazon EC2 (Elastic Compute Cloud)</h3>
+                <p><strong>Definición:</strong> Servidores virtuales elásticos que proporcionan capacidad de cómputo segura y redimensionable en la nube.</p>
+                <ul>
+                    <li><strong>Uso típico:</strong> Alojar aplicaciones web, bases de datos, software empresarial</li>
+                    <li><strong>Ventaja clave:</strong> Control total del sistema operativo y escalabilidad automática</li>
+                    <li><strong>Tipos incluidos en Free Tier:</strong> t2.micro o t3.micro (750 horas/mes durante 12 meses)</li>
+                    <li><strong>Modelo:</strong> Infrastructure as a Service (IaaS)</li>
+                </ul>
+
+                <h3>Amazon S3 (Simple Storage Service)</h3>
+                <p><strong>Definición:</strong> Almacenamiento de objetos escalable diseñado para durabilidad extrema.</p>
+                <ul>
+                    <li><strong>Durabilidad:</strong> 99.999999999% (11 nueves)</li>
+                    <li><strong>Uso típico:</strong> Backup, archivos estáticos, lagos de datos (Data Lakes)</li>
+                    <li><strong>Ventaja clave:</strong> Escalabilidad ilimitada y bajo costo por GB almacenado</li>
+                    <li><strong>Límite gratuito:</strong> 5 GB de almacenamiento estándar durante 12 meses</li>
+                </ul>
+
+                <h3>Amazon RDS (Relational Database Service)</h3>
+                <p><strong>Definición:</strong> Servicio gestionado para bases de datos relacionales.</p>
+                <ul>
+                    <li><strong>Motores soportados:</strong> MySQL, PostgreSQL, Oracle, SQL Server, MariaDB, Amazon Aurora</li>
+                    <li><strong>Ventaja clave:</strong> Automatiza parches de seguridad, backups automáticos y recuperación point-in-time</li>
+                    <li><strong>Uso típico:</strong> Aplicaciones empresariales con datos estructurados</li>
+                </ul>
+
+                <h3>AWS Lambda (Serverless)</h3>
+                <p><strong>Definición:</strong> Ejecuta código en respuesta a eventos sin gestionar servidores. Pionero en computación serverless desde 2014.</p>
+                <ul>
+                    <li><strong>Modelo de pago:</strong> Pagas solo por el tiempo de ejecución (medido en milisegundos)</li>
+                    <li><strong>Escalado:</strong> Automático y horizontal (de 0 a miles de instancias)</li>
+                    <li><strong>Nivel gratuito:</strong> 1 millón de solicitudes/mes (siempre gratuito, no expira)</li>
+                    <li><strong>Uso típico:</strong> Procesamiento de datos en tiempo real, microservicios, automatización</li>
+                </ul>
+
+                <h3>Amazon VPC (Virtual Private Cloud)</h3>
+                <p><strong>Definición:</strong> Crea una red aislada de forma lógica para tus recursos de AWS.</p>
+                <ul>
+                    <li><strong>Control:</strong> Total sobre el entorno de red, subnets, tablas de routing y gateways</li>
+                    <li><strong>Seguridad:</strong> Aislamiento lógico y seguridad perimetral (firewalls)</li>
+                    <li><strong>Conectividad:</strong> Opciones de VPN y AWS Direct Connect para conexión privada</li>
+                </ul>
+
+                <h3>AWS IAM (Identity and Access Management)</h3>
+                <p><strong>Definición:</strong> Controla quién puede acceder a qué recursos en tu cuenta AWS.</p>
+                <ul>
+                    <li><strong>Funciones:</strong> Gestión de usuarios, permisos granulares, roles, políticas de seguridad</li>
+                    <li><strong>Seguridad:</strong> MFA (autenticación multifactor), integración SSO, rotación de claves</li>
+                    <li><strong>Costo:</strong> Siempre gratuito (no tiene costo asociado)</li>
+                    <li><strong>Best practice crítica:</strong> Nunca usar cuenta root para tareas diarias; crear usuarios IAM administradores</li>
+                </ul>
+
+                <h3>Amazon Bedrock (IA Generativa Multimodelo)</h3>
+                <p><strong>Diferenciador clave:</strong> Servicio totalmente administrado y <strong>multimodelo</strong> (a diferencia de OpenAI GPT que es monomodelo).</p>
+                <ul>
+                    <li><strong>Modelos disponibles:</strong> Amazon Titan, Anthropic Claude, Stability AI, AI21 Labs, Cohere</li>
+                    <li><strong>API unificada:</strong> Acceso a múltiples FMs (Foundation Models) punteros a través de una sola interfaz</li>
+                    <li><strong>Personalización privada:</strong> Personaliza con datos propios sin que salgan del entorno seguro de AWS</li>
+                    <li><strong>AgentCore:</strong> Despliega agentes de IA autónomos que perciben, razonan, actúan y aprenden</li>
+                </ul>
+            </div>
+        </article>
+
+        <article id="article-conceptos" class="article-view">
+            <a href="#" class="back-btn" onclick="showHome()">
+                <i class="fas fa-arrow-left"></i> Volver al Índice
+            </a>
+            
+            <div class="article-header">
+                <h2>Conceptos Fundamentales y Arquitectura Global</h2>
+                <div class="article-meta">
+                    <span><i class="fas fa-book"></i> Fundamentos</span>
+                    <span><i class="fas fa-clock"></i> 7 min lectura</span>
+                    <span><i class="fas fa-file-alt"></i> Fuente: Guía Estratégica</span>
+                </div>
+            </div>
+
+            <div class="content-body">
+                
+                <h3>Infraestructura Global de AWS</h3>
+                <p>La infraestructura se organiza jerárquicamente para garantizar alta disponibilidad, baja latencia y cumplimiento normativo:</p>
+                
+                <h4>Regiones (38 totales)</h4>
+                <ul>
+                    <li>Áreas geográficas físicas independientes (Ej: us-east-1, eu-west-1, ap-northeast-1)</li>
+                    <li>Cada región opera aislada de otras para maximizar tolerancia a fallos y estabilidad</li>
+                    <li>Permiten cumplimiento con regulaciones de residencia de datos (data sovereignty)</li>
+                </ul>
+
+                <h4>Zonas de Disponibilidad - AZs (120 totales)</h4>
+                <ul>
+                    <li>Una o más instalaciones de centros de datos discretos con energía, redes y conectividad redundantes</li>
+                    <li>Conectadas mediante redes de alta velocidad privadas (fibra óptica dedicada)</li>
+                    <li>Permiten replicación síncrona para alta disponibilidad y disaster recovery</li>
+                    <li>Distancia típica: menos de 100 km entre AZs de la misma región</li>
+                </ul>
+
+                <h4>Ubicaciones de Red de Periferia</h4>
+                <ul>
+                    <li>31 puntos de presencia solo en América del Norte</li>
+                    <li>Acercan el contenido al usuario final para reducir latencia (edge locations)</li>
+                    <li>Utilizadas por Amazon CloudFront (CDN) y Route 53 (DNS)</li>
+                </ul>
+
+                <h3>Glosario de Términos Esenciales (Analogías para No Técnicos)</h3>
+                
+                <div class="highlight-box">
+                    <h4>Computación en la Nube</h4>
+                    <p><strong>Analogía:</strong> Como conectarse a la red eléctrica en lugar de tener generadores propios. Pagas por los kilovatios que consumes. AWS es esa "red eléctrica" pero para servicios de computación, almacenamiento y bases de datos. Entrega bajo demanda de recursos de TI a través de Internet.</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>IaaS (Infraestructura como Servicio)</h4>
+                    <p><strong>Analogía:</strong> Es como alquilar el terreno y los cimientos de una casa. Tú eres responsable de construir las paredes y decorarla (instalar tus aplicaciones), pero AWS se encarga de que el terreno sea estable y tenga servicios básicos (electricidad, agua = computación, red).</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>Serverless (Sin Servidor)</h4>
+                    <p><strong>Analogía:</strong> Preparas la receta, el chef (AWS) cocina. Tú solo te enfocas en el código, sin preocuparte por hornos (servidores), limpieza (mantenimiento) o tamaño de la cocina (capacidad). AWS Lambda escala automáticamente desde cero hasta miles de ejecuciones.</p>
+                </div>
+
+                <h3>Responsabilidades por Tipo de Servicio</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Tipo de Servicio</th>
+                            <th>AWS Gestiona</th>
+                            <th>Cliente Gestiona</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>IaaS (EC2)</strong></td>
+                            <td>Virtualización, hardware físico, red física</td>
+                            <td>SO, aplicaciones, datos, networking lógica, seguridad de aplicaciones</td>
+                        </tr>
+                        <tr>
+                            <td><strong>PaaS (RDS)</strong></td>
+                            <td>DB engine, parches, backups, infraestructura</td>
+                            <td>Datos, schemas, IAM a nivel DB, queries</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SaaS (Email)</strong></td>
+                            <td>Toda la infraestructura y aplicación</td>
+                            <td>Configuración, datos de contenido, usuarios finales</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </article>
+
+        <article id="article-primeros-pasos" class="article-view">
+            <a href="#" class="back-btn" onclick="showHome()">
+                <i class="fas fa-arrow-left"></i> Volver al Índice
+            </a>
+            
+            <div class="article-header">
+                <h2>Primeros Pasos: De la Cuenta a tu Primer Servidor</h2>
+                <div class="article-meta">
+                    <span><i class="fas fa-rocket"></i> Getting Started</span>
+                    <span><i class="fas fa-clock"></i> 8 min lectura</span>
+                    <span><i class="fas fa-file-alt"></i> Fuente: Guía Maestra</span>
+                </div>
+            </div>
+
+            <div class="content-body">
+                
+                <h3>Paso 1: Creación de la Cuenta AWS</h3>
+                <ul>
+                    <li>Registrarse en el portal de AWS (aws.amazon.com)</li>
+                    <li><strong>Requisito obligatorio:</strong> Tarjeta de crédito/débito para validación de identidad (aunque uses el nivel gratuito)</li>
+                    <li><strong>Importante:</strong> No se realizarán cargos si te mantienes dentro de los límites gratuitos</li>
+                    <li><strong>Recomendación:</strong> Configurar alertas de facturación en AWS Budgets desde el día 1 para evitar sorpresas</li>
+                </ul>
+
+                <h3>Paso 2: Configuración de Seguridad Inicial (Crítico)</h3>
+                <p>Antes de lanzar cualquier recurso, completa estas tareas de seguridad fundamentales:</p>
+                <ol class="steps-list">
+                    <li><strong>Crear usuario IAM administrador:</strong> No uses la cuenta root para tareas diarias. Crea un usuario con permisos específicos de administrador y guarda las credenciales de root en un lugar seguro (password manager offline).</li>
+                    <li><strong>Habilitar MFA (Multi-Factor Authentication):</strong> Configura autenticación multifactor en la cuenta root y usuarios IAM críticos. AWS permite MFA mediante aplicaciones móviles (Google Authenticator, Authy) o dispositivos hardware (YubiKey).</li>
+                    <li><strong>Configurar alertas de facturación:</strong> Establece presupuestos y alertas en AWS Budgets para monitorear gastos. Configura notificaciones por email al alcanzar el 50%, 80% y 100% del presupuesto estimado.</li>
+                    <li><strong>Revisar la consola de IAM:</strong> Elimina claves de acceso de la cuenta root si existen. Nunca deben usarse claves de acceso programáticas en la cuenta root.</li>
+                </ol>
+
+                <h3>Paso 3: Lanzar tu Primera Instancia EC2 (Guía Detallada)</h3>
+                <p>AWS recomienda seguir las tareas de incorporación del 1 al 12. Aquí los pasos esenciales:</p>
+                <ol class="steps-list">
+                    <li>Inicia sesión en la Consola de Administración de AWS con tu usuario IAM (no root)</li>
+                    <li>Busca "EC2" en la barra de búsqueda de servicios o navega a Servicios > Computo > EC2</li>
+                    <li>Selecciona "Lanzar instancia" (Launch Instance) y asígnale un nombre descriptivo (ej: "MiPrimerServidor")</li>
+                    <li>Escoge una AMI: Selecciona <strong>"Amazon Linux 2023"</strong> (marcada explícitamente como "Free tier eligible")</li>
+                    <li>Tipo de instancia: Selecciona <strong>t2.micro o t3.micro</strong> (incluidas en el Free Tier, 750 hrs/mes)</li>
+                    <li>Crear par de claves: Genera un archivo .pem para acceder vía SSH de forma segura. ¡Guarda este archivo de forma segura! No se puede descargar de nuevo.</li>
+                    <li>Configurar seguridad: Crea un grupo de seguridad que permita:
+                        <ul style="margin-top: 0.5rem;">
+                            <li>SSH (puerto 22) desde tu IP pública (no desde 0.0.0.0/0)</li>
+                            <li>HTTP (puerto 80) si es un servidor web</li>
+                            <li>HTTPS (puerto 443) si usarás SSL/TLS</li>
+                        </ul>
+                    </li>
+                    <li>Configurar almacenamiento: Máximo 30 GB en volumen EBS (General Purpose SSD) incluido en Free Tier</li>
+                    <li>Haz clic en "Lanzar instancia" (Launch Instance) - Tu servidor estará listo en 2-3 minutos</li>
+                    <li>Conectarte: Usa SSH desde terminal (Linux/Mac) o PuTTY (Windows) con el archivo .pem</li>
+                </ol>
+
+                <h3>Recursos de Aprendizaje Adicionales Recomendados</h3>
+                <ul>
+                    <li><strong>AWS Educate:</strong> Contenido gratuito para mayores de 13 años con laboratorios guiados y créditos promocionales</li>
+                    <li><strong>AWS re:Post:</strong> Comunidad oficial para preguntas y respuestas técnicas verificadas por expertos AWS</li>
+                    <li><strong>Documentación Oficial (docs.aws.amazon.com):</strong> Guías técnicas detalladas para cada servicio con ejemplos de código</li>
+                    <li><strong>SDKs disponibles:</strong> Python (Boto3), Java, JavaScript/Node.js, .NET, Go, Ruby, PHP, C++</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <h4><i class="fas fa-lightbulb"></i> Consejo Final de Arquitectos AWS</h4>
+                    <p>Comienza con el curso gratuito <strong>"Cloud Practitioner Essentials"</strong> en AWS Skill Builder <em>antes</em> de lanzar tu primera instancia. Te dará el contexto necesario para entender lo que estás haciendo y evitar errores costosos de arquitectura que luego son difíciles de corregir.</p>
+                </div>
+            </div>
+        </article>
+
+        <article id="article-certificaciones" class="article-view">
+            <a href="#" class="back-btn" onclick="showHome()">
+                <i class="fas fa-arrow-left"></i> Volver al Índice
+            </a>
+            
+            <div class="article-header">
+                <h2>Ruta de Certificación y Well-Architected Framework</h2>
+                <div class="article-meta">
+                    <span><i class="fas fa-certificate"></i> Certificaciones</span>
+                    <span><i class="fas fa-clock"></i> 9 min lectura</span>
+                    <span><i class="fas fa-file-alt"></i> Fuente: Guía Estratégica</span>
+                </div>
+            </div>
+
+            <div class="content-body">
+                
+                <h3>Proceso de Certificación AWS Recomendado</h3>
+                
+                <h4>1. AWS Certified Cloud Practitioner (Fundacional)</h4>
+                <ul>
+                    <li><strong>Nivel:</strong> Fundacional (no requiere experiencia previa en tecnología)</li>
+                    <li><strong>Duración del examen:</strong> 90 minutos</li>
+                    <li><strong>Número de preguntas:</strong> 65 (formato múltiple opción y múltiple respuesta)</li>
+                    <li><strong>Costo:</strong> $100 USD</li>
+                    <li><strong>Contenido evaluado:</strong> Conceptos básicos de cloud, seguridad, arquitectura y modelo de precios</li>
+                    <li><strong>Preparación recomendada:</strong> Curso gratuito "Cloud Practitioner Essentials" en Skill Builder (6 horas)</li>
+                    <li><strong>Modalidad:</strong> Examen online con supervisión remota o en centros de testing autorizados (Pearson VUE)</li>
+                </ul>
+
+                <h4>2. AWS Certified Solutions Architect – Associate</h4>
+                <ul>
+                    <li><strong>Nivel:</strong> Asociado (requiere 1+ años de experiencia práctica)</li>
+                    <li><strong>Duración:</strong> 130 minutos | 65 preguntas</li>
+                    <li><strong>Costo:</strong> $150 USD</li>
+                    <li><strong>Enfoque:</strong> Diseño de arquitecturas distribuidas, alta disponibilidad, seguridad, optimización de costos</li>
+                    <li><strong>Preparación:</strong> 3-6 meses de estudio + laboratorios prácticos</li>
+                </ul>
+
+                <h4>3. AWS Certified Developer – Associate</h4>
+                <ul>
+                    <li><strong>Nivel:</strong> Asociado</li>
+                    <li><strong>Duración:</strong> 130 minutos | 65 preguntas</li>
+                    <li><strong>Costo:</strong> $150 USD</li>
+                    <li><strong>Enfoque:</strong> Desarrollo cloud-native, CI/CD, debugging, seguridad de aplicaciones, despliegue</li>
+                </ul>
+
+                <h3>Los 6 Pilares del Well-Architected Framework</h3>
+                <p>Marco oficial de mejores prácticas para diseñar infraestructuras seguras, resilientes y eficientes en la nube:</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Pilar</th>
+                            <th>Descripción</th>
+                            <th>Prácticas Clave</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Excelencia Operativa</strong></td>
+                            <td>Ejecución y monitoreo de sistemas para entregar valor empresarial</td>
+                            <td>Operaciones como código, mejoras continuas, anotación de documentación</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Seguridad</strong></td>
+                            <td>Protección de datos, sistemas y activos</td>
+                            <td>IAM, encriptación, detección de amenazas, logging y auditoría</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Fiabilidad</strong></td>
+                            <td>Capacidad de recuperación ante fallos y escalado</td>
+                            <td>Multi-AZ, backups automatizados, disaster recovery, auto-recuperación</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Eficiencia de Rendimiento</strong></td>
+                            <td>Uso eficaz de recursos informáticos</td>
+                            <td>Auto-scaling, selección correcta de instancias, caching, globalización</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5. Optimización de Costos</strong></td>
+                            <td>Evitar gastos innecesarios y entender inversión</td>
+                            <td>Reserved Instances, Spot, monitoreo con Cost Explorer, eliminar recursos ociosos</td>
+                        </tr>
+                        <tr>
+                            <td><strong>6. Sostenibilidad</strong></td>
+                            <td>Minimizar impacto ambiental de cargas de trabajo</td>
+                            <td>Energía renovable, eficiencia en región, compensación de carbono</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Estrategia de Seguridad en 5 Fases (AWS Recomendada)</h3>
+                <ol>
+                    <li><strong>Identificar:</strong> Descubrir y catalogar activos, datos sensibles y riesgos potenciales</li>
+                    <li><strong>Prevenir:</strong> Implementar controles de seguridad proactivos (IAM, Network ACLs, WAF)</li>
+                    <li><strong>Detectar:</strong> Monitoreo continuo y alertas de anomalías (CloudWatch, GuardDuty, Security Hub)</li>
+                    <li><strong>Responder:</strong> Planes de respuesta a incidentes documentados y automatizados</li>
+                    <li><strong>Solucionar/Recuperar:</strong> Recuperación post-incidente y documentación de lecciones aprendidas</li>
+                </ol>
+
+                <div class="highlight-box">
+                    <h4><i class="fas fa-tools"></i> Herramienta Útil Gratuita</h4>
+                    <p>El <strong>AWS Well-Architected Tool</strong> (disponible en la consola AWS) permite revisar tus workloads contra las mejores prácticas de los 6 pilares y obtener recomendaciones personalizadas sin costo adicional. Ideal para audits trimestrales.</p>
+                </div>
+            </div>
+        </article>
+
+        <aside class="sidebar">
+            <div class="widget">
+                <h4>Buscar Contenido</h4>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Buscar artículos..." id="searchInput" onkeyup="filterArticles()">
+                </div>
+            </div>
+
+            <div class="widget">
+                <h4>Navegación Rápida</h4>
+                <ul class="category-list" id="categoryList">
+                    <li class="active" onclick="filterByCategory('todos')">Todos los artículos</li>
+                    <li onclick="filterByCategory('Formación')">Formación (Skill Builder)</li>
+                    <li onclick="filterByCategory('IA')">IA y Transformación</li>
+                    <li onclick="filterByCategory('Servicios')">Servicios Core</li>
+                    <li onclick="filterByCategory('Precios')">Modelo de Precios</li>
+                    <li onclick="filterByCategory('Casos')">Casos de Éxito</li>
+                    <li onclick="filterByCategory('Fundamentos')">Conceptos Fundamentales</li>
+                    <li onclick="filterByCategory('Getting Started')">Primeros Pasos</li>
+                    <li onclick="filterByCategory('Certificación')">Certificaciones</li>
+                </ul>
+            </div>
+        </aside>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Guía AWS Completa</h4>
+                <p>Recurso educativo integral basado en documentación oficial de Amazon Web Services. Contenido extraído de: "Domina la Nube", "Guía Esencial", "Arquitectura del Ecosistema" y "GUÍA COMPLETA AWS.pptx".</p>
+            </div>
+            <div class="footer-section">
+                <h4>Índice de Contenidos</h4>
+                <ul>
+                    <li><a href="#" onclick="showSection('skill-builder')">Skill Builder (600+ cursos)</a></li>
+                    <li><a href="#" onclick="showSection('transform')">AWS Transform (IA Agencial)</a></li>
+                    <li><a href="#" onclick="showSection('servicios-core')">Servicios Core</a></li>
+                    <li><a href="#" onclick="showSection('certificaciones')">Certificaciones</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Recursos Oficiales</h4>
+                <ul>
+                    <li><a href="https://aws.amazon.com" target="_blank">aws.amazon.com</a></li>
+                    <li><a href="https://skillbuilder.aws" target="_blank">skillbuilder.aws</a></li>
+                    <li><a href="https://docs.aws.amazon.com" target="_blank">Documentación Técnica</a></li>
+                    <li><a href="https://aws.amazon.com/certification/" target="_blank">Programa de Certificación</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 GUÍA COMPLETA DE AMAZON WEB SERVICES (AWS) | De Fundamentos a Maestría</p>
+        </div>
+    </footer>
+
+    <script>
+        const articles = [
+            {
+                id: 'skill-builder',
+                title: 'AWS Skill Builder: 600+ Cursos Gratuitos',
+                excerpt: 'Accede a más de 600 cursos digitales gratuitos seleccionados por expertos. Incluye Ramp-Up Guides, Aula Digital y 200+ simulaciones con IA generativa.',
+                category: 'Formación',
+                icon: 'fa-graduation-cap',
+                source: 'Domina la Nube & Guía Maestra'
+            },
+            {
+                id: 'transform',
+                title: 'AWS Transform: IA Agencial para Modernización',
+                excerpt: 'Reduce la modernización de meses a minutos. Automatiza la migración de COBOL a Java y .NET Windows a Linux mediante agentes de IA autónomos.',
+                category: 'IA',
+                icon: 'fa-robot',
+                source: 'Arquitectura del Ecosistema'
+            },
+            {
+                id: 'seguridad',
+                title: 'Seguridad de Grado Militar: 143 Certificaciones',
+                excerpt: 'Diseñada para fuerzas armadas y bancos internacionales. Modelo de responsabilidad compartida y 300+ funciones de seguridad y cumplimiento.',
+                category: 'Fundamentos',
+                icon: 'fa-shield-alt',
+                source: 'Domina la Nube'
+            },
+            {
+                id: 'precios',
+                title: 'Modelo de Precios y Free Tier Detallado',
+                excerpt: 'Pago por uso como servicios públicos. Free Tier: 12 meses gratis + siempre gratis. Ahorra hasta 90% con Spot y 72% con Reserved.',
+                category: 'Precios',
+                icon: 'fa-dollar-sign',
+                source: 'Guía Esencial & Guía Maestra'
+            },
+            {
+                id: 'casos',
+                title: 'Casos de Éxito: Samsung (-45%), BMW, Fox Sports',
+                excerpt: 'Samsung ahorra 45% con Fargate, BMW procesa datos de 24.5 millones de vehículos, Fox Sports automatiza edición con IA.',
+                category: 'Casos',
+                icon: 'fa-briefcase',
+                source: 'GUÍA COMPLETA AWS.pptx'
+            },
+            {
+                id: 'servicios-core',
+                title: 'Servicios Core: EC2, S3, RDS, Lambda, IAM',
+                excerpt: 'Especificaciones técnicas completas: 11 nueves de durabilidad S3, 1M solicitudes gratis Lambda, controles de seguridad IAM.',
+                category: 'Servicios',
+                icon: 'fa-cogs',
+                source: 'Guía Esencial'
+            },
+            {
+                id: 'conceptos',
+                title: 'Arquitectura Global: 38 Regiones, 120 AZs',
+                excerpt: 'Infraestructura física de AWS y analogías para no técnicos: AWS como "red eléctrica", IaaS como "alquiler de terreno".',
+                category: 'Fundamentos',
+                icon: 'fa-book',
+                source: 'Guía Estratégica'
+            },
+            {
+                id: 'primeros-pasos',
+                title: 'Primeros Pasos: Cuenta, Seguridad y EC2',
+                excerpt: 'Guía completa paso a paso: creación de cuenta (requiere tarjeta), configuración MFA, lanzar t2.micro con Amazon Linux 2023.',
+                category: 'Getting Started',
+                icon: 'fa-rocket',
+                source: 'Guía Maestra'
+            },
+            {
+                id: 'certificaciones',
+                title: 'Certificaciones: Cloud Practitioner ($100) y 6 Pilares',
+                excerpt: 'Ruta oficial de certificación, costos exactos, duración de exámenes y los 6 pilares del Well-Architected Framework.',
+                category: 'Certificación',
+                icon: 'fa-certificate',
+                source: 'Guía Estratégica'
+            }
+        ];
+
+        let currentCategory = 'todos';
+
+        function renderArticles(articlesToRender = articles) {
+            const grid = document.getElementById('gridView');
+            grid.innerHTML = articlesToRender.map((article, index) => `
+                <article class="post-card" onclick="showArticle('${article.id}')" data-category="${article.category}">
+                    <div class="post-image">
+                        <i class="fas ${article.icon}"></i>
+                    </div>
+                    <div class="post-content">
+                        <div class="post-number">0${index + 1}</div>
+                        <div class="post-category">
+                            <i class="fas fa-layer-group" style="font-size: 0.7rem;"></i> ${article.category}
+                        </div>
+                        <h3 class="post-title">${article.title}</h3>
+                        <p class="post-excerpt">${article.excerpt}</p>
+                        <div class="post-footer">
+                            <span><i class="fas fa-file-alt"></i> ${article.source}</span>
+                            <span class="read-more">Leer <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function showArticle(articleId) {
+            document.getElementById('gridView').style.display = 'none';
+            document.querySelectorAll('.article-view').forEach(article => {
+                article.classList.remove('active');
+            });
+            
+            const targetArticle = document.getElementById('article-' + articleId);
+            if (targetArticle) {
+                targetArticle.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function showHome() {
+            document.getElementById('gridView').style.display = 'grid';
+            document.querySelectorAll('.article-view').forEach(article => {
+                article.classList.remove('active');
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function filterByCategory(category) {
+            currentCategory = category;
+            
+            document.querySelectorAll('.category-list li').forEach(li => {
+                li.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            if (category === 'todos') {
+                renderArticles(articles);
+            } else {
+                const filtered = articles.filter(article => article.category === category);
+                renderArticles(filtered);
+            }
+            
+            showHome();
+        }
+
+        function filterArticles() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = articles.filter(article => 
+                article.title.toLowerCase().includes(searchTerm) || 
+                article.excerpt.toLowerCase().includes(searchTerm) ||
+                article.source.toLowerCase().includes(searchTerm)
+            );
+            renderArticles(filtered);
+        }
+
+        function toggleMenu() {
+            const nav = document.getElementById('mainNav').querySelector('ul');
+            nav.classList.toggle('active');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderArticles();
+        });
+    </script>
+
+</body>
+</html>
+"Agregando landing page"
